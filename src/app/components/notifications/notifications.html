@@ -1,29 +1,14 @@
 <section class="card" id="notifications">
-  <div class="icon">#</div>
-
-  <div>
-    <h2>Zone de notifications</h2>
-
-    <button (click)="showNotifications = !showNotifications">
-      @if (showNotifications) {
-        Masquer
-      } @else {
-        Afficher notifications
-      }
-    </button>
-
-    <div class="notifications-container">
-      @if (showNotifications) {
-        <p>Vous avez 2 nouvelles notifications.</p>
-
-        <p class="notification">
-          Une nouvelle conférence est disponible.
-        </p>
-
-        <p class="notification">
-          Sami vous a envoyé une invitation.
-        </p>
-      }
-    </div>
-  </div>
+<div class="icon">#</div>
+<div>
+<h2>Zone de notifications</h2>
+<p>Vous avez {{ notiflist().length }}  nouvelles notifications.</p>
+<button (click)="showNotif()">afficher notif</button>
+@if(show()){
+@for(element of notiflist();track element)
+{
+<p class="notification">{{ element }}</p>
+}
+}
+</div>
 </section>

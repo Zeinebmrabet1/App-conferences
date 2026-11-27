@@ -1,0 +1,67 @@
+<section class="section-card conf-section" style="--accent: #0f766e; --accent-soft: #e0f7f5">
+<div class="section-body">
+<div class="conf-header">
+<div class="section-icon">#</div>
+<div>
+<h2>Liste des conférences à venir</h2>
+<p class="hint">Cliquez sur une conférence pour afficher ses détails.</p>
+</div>
+</div>
+<!-- Aucune conférence enregistrée -->
+
+<!-- Two-way data binding : la saisie met à jour searchTerm et la liste se filtre -->
+<input
+class="search"
+type="text"
+placeholder="Taper le titre de la conférence"
+[(ngModel)]="searchTerm"
+/>
+
+<div class="grid">
+    
+    @for(conf of conferences; track conf)
+    { @if(conf.date >= today && conf.title.toLowerCase().includes(searchTerm.toLowerCase()))
+        {
+  
+<article class="conf-card" >
+<!-- Pipe uppercase : affichage en majuscules sans modifier la donnée -->
+<h3>{{ conf.title | uppercase }}</h3>
+<!-- Pipe date : formatage de la date -->
+<p><strong>Date :{{conf.date | date:'dd/MM/yyyy'}}</strong></p>
+<p><strong>Lieu : {{conf.place}}</strong> </p>
+<p><strong>Places restantes : {{conf.maxParticipants - conf.nbrParticipants}}</strong></p>
+<p class="details"></p>
+<p class="details">Participants : {{conf.nbrParticipants}}/{{conf.maxParticipants}}</p>
+   <app-conf-details
+    [conference]="conf">
+</app-conf-details>
+@let remainingSeats = conf.maxParticipants - conf.nbrParticipants;
+<button
+class="btn"
+[ngClass]="{ 'btn-available': remainingSeats>10,
+'btn-low': remainingSeats  <=10 && remainingSeats > 0,
+'btn-full': remainingSeats === 0 }"
+[disabled]="remainingSeats === 0"
+(click)="register(conf)"
+
+
+>
+S'inscrire
+</button>
+
+</article>
+}
+    }
+    @empty
+    {
+        <p class="empty">Aucune conférence n'est enregistrée pour le moment.</p>
+    }
+
+    
+</div>
+
+</div>
+       
+
+</section>
+    
