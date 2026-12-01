@@ -1,5 +1,15 @@
 <nav class="navbar">
-    @for (item of links; track item.name) {
+ <!---  @for (item of links; track item.name) {
         <a>{{ item.name }}</a>
-    }
+
+        @if (item.name == "Conférences") {
+            <span class="badge">{{ length }}</span>
+        }
+    }---> 
+    <a routerLink="conflist">Conférences</a>
+    <a routerLink="profil">Profil</a>
+    <a routerLink="friends">Amis</a>
+    <a routerLink="notifications">Notifications</a>
+    
+    
 </nav>

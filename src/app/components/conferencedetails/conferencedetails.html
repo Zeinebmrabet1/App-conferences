@@ -1,7 +1,28 @@
-<p>
-  {{ conference()?.title }}
-</p>
+@if (recivedConf()) {
 
-<button (click)="sendData()">
-  Send Data
-</button>
+  <h2>{{ recivedConf()!.title }}</h2>
+
+  <p>
+    {{ recivedConf()!.description }}
+  </p>
+
+  <p>
+    <strong>Date :</strong>
+    {{ recivedConf()!.date | date:'dd/MM/yyyy' }}
+  </p>
+
+  <p>
+    <strong>Lieu :</strong>
+    {{ recivedConf()!.place }}
+  </p>
+
+  <p>
+    <strong>Participants :</strong>
+    {{ recivedConf()!.nbrParticipants }}/{{ recivedConf()!.maxParticipants }}
+  </p>
+
+} @else {
+
+  <p>Sélectionnez une conférence pour afficher ses détails.</p>
+
+}
