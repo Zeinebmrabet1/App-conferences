@@ -62,7 +62,9 @@
               }"
               [disabled]="remainingSeats === 0"
               (click)="register(conf)"
+              [routerLink]="['inscription', conf.id]"
             >
+         
               S'inscrire
             </button>
 
@@ -83,4 +85,5 @@
     <app-conf-details [recivedConf]="selectedConf"></app-conf-details>
 
   </div>
+  <router-outlet> </router-outlet>
 </section>
